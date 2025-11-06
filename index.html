@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Love Letter for You 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="musicToggle" title="Toggle Background Music">
+        <span class="music-icon">🎵</span>
+    </button>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- 3D Title -->
+        <h1 class="main-title">
+            <span class="title-3d">A LOVE LETTER</span>
+        </h1>
+        
+        <!-- Love Letter Card -->
+        <div class="letter-card">
+            <!-- Postage Stamps -->
+            <div class="stamp stamp-1">
+                <div class="stamp-heart">💕</div>
+                <div class="stamp-text">LOVE</div>
+            </div>
+            <div class="stamp stamp-2">
+                <div class="stamp-heart">💖</div>
+                <div class="stamp-text">FOREVER</div>
+            </div>
+            
+            <!-- To/From Section -->
+            <div class="letter-header">
+                <div class="to-from-line">
+                    <span class="label">To:</span>
+                    <span class="name">My Dearest Love</span>
+                </div>
+                <div class="to-from-line">
+                    <span class="label">From:</span>
+                    <span class="name">Huzaifa</span>
+                </div>
+            </div>
+            
+            <!-- Letter Content (Hidden Initially) -->
+            <div class="letter-content" id="letterContent">
+                <p class="letter-greeting">My Dearest Love,</p>
+                
+                <p class="letter-text" id="paragraph1"></p>
+                <p class="letter-text" id="paragraph2"></p>
+                <p class="letter-text" id="paragraph3"></p>
+                <p class="letter-text" id="paragraph4"></p>
+                <p class="letter-text" id="paragraph5"></p>
+                <p class="letter-text" id="paragraph6"></p>
+                <p class="letter-text" id="paragraph7"></p>
+                <p class="letter-text" id="paragraph8"></p>
+                <p class="letter-text" id="paragraph9"></p>
+                
+                <div class="letter-signature">
+                    <p class="signature-line">Always yours,</p>
+                    <p class="signature-name">Huzaifa 💕</p>
+                </div>
+                
+                <div class="letter-date">11/7</div>
+                
+                <!-- Accept My Love Button -->
+                <button class="accept-btn" id="acceptBtn">
+                    <span class="accept-btn-text">Accept My Love</span>
+                    <span class="accept-btn-icon">💖</span>
+                </button>
+            </div>
+            
+            <!-- Open Button -->
+            <button class="open-btn" id="openBtn">
+                <span class="btn-text">Open My Heart</span>
+                <span class="btn-icon">💌</span>
+            </button>
+        </div>
+        
+        <!-- Footer Message -->
+        <p class="footer-message">Made with endless love, just for you ✨</p>
+    </div>
+    
+    <!-- WhatsApp Contact Button (Heart-Shaped) -->
+    <a href="https://wa.me/923259238436" target="_blank" class="whatsapp-heart" title="Message me on WhatsApp 💕">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058 0-.144-.03-.215-.1-.172-2.434-1.39-2.678-1.39zm-2.908 7.593c-1.747 0-3.48-.53-4.942-1.49L7.793 24.41l1.132-3.337a8.955 8.955 0 0 1-1.72-5.272c0-4.955 4.04-8.995 8.997-8.995S25.2 10.845 25.2 15.8c0 4.958-4.04 8.998-8.998 8.998zm0-19.798c-5.96 0-10.8 4.842-10.8 10.8 0 1.964.53 3.898 1.546 5.574L5 27.176l5.974-1.92a10.807 10.807 0 0 0 16.03-9.455c0-5.958-4.842-10.8-10.802-10.8z" fill="currentColor"/>
+        </svg>
+    </a>
+    
+    <!-- Flower Blooming Animation Overlay -->
+    <div class="flower-overlay" id="flowerOverlay">
+        <div class="flower-container">
+            <div class="flower-center"></div>
+            <div class="petal petal-1"></div>
+            <div class="petal petal-2"></div>
+            <div class="petal petal-3"></div>
+            <div class="petal petal-4"></div>
+            <div class="petal petal-5"></div>
+            <div class="petal petal-6"></div>
+            <div class="petal petal-7"></div>
+            <div class="petal petal-8"></div>
+        </div>
+        <div class="bloom-message">Your love is blooming... 🌸</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

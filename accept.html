@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You 💞</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4f1 25%, #ffd6e8 50%, #ffe4f1 75%, #ffeef8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            animation: bodyFadeIn 1s ease-out forwards;
+        }
+
+        @keyframes bodyFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Paper texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+            pointer-events: none;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        /* Floating hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 8s ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 
+                0 20px 60px rgba(255, 107, 157, 0.3),
+                0 0 0 1px rgba(255, 158, 200, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            animation: bloomFromCenter 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes bloomFromCenter {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-180deg);
+                border-radius: 50%;
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.5) rotate(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                border-radius: 30px;
+            }
+        }
+
+        /* Add petal-like glow effect on page load */
+        @keyframes petalGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 20px 60px rgba(255, 107, 157, 0.3),
+                    0 0 0 1px rgba(255, 158, 200, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            }
+            50% {
+                box-shadow: 
+                    0 20px 80px rgba(255, 107, 157, 0.5),
+                    0 0 40px rgba(255, 158, 200, 0.6),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, #ff9ec8, #ffc4de, #ffb3d9, #ff9ec8);
+            border-radius: 35px;
+            z-index: -1;
+            opacity: 0;
+            animation: petalGlow 3s ease-in-out 2s infinite;
+        }
+
+        /* Heading */
+        .heading {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff1f7a, #ff6b9d, #ffb3d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: headingGlow 3s ease-in-out infinite;
+            line-height: 1.3;
+        }
+
+        @keyframes headingGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.8));
+            }
+        }
+
+        /* Message container */
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .message p:nth-child(1) { animation-delay: 2.2s; }
+        .message p:nth-child(2) { animation-delay: 2.4s; }
+        .message p:nth-child(3) { animation-delay: 2.6s; }
+        .message p:nth-child(4) { animation-delay: 2.8s; }
+        .message p:nth-child(5) { animation-delay: 3.0s; }
+        .message p:nth-child(6) { animation-delay: 3.2s; }
+        .message p:nth-child(7) { animation-delay: 3.4s; }
+        .message p:nth-child(8) { animation-delay: 3.6s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Signature */
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            text-align: center;
+            margin-top: 30px;
+            animation: fadeIn 1s ease-out 3.8s forwards;
+            opacity: 0;
+        }
+
+        /* Notification box */
+        .notification {
+            background: linear-gradient(135deg, #ffe4f1, #fff0f8);
+            border: 2px solid #ff9ec8;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #ff1f7a;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+            animation: notificationPulse 2s ease-in-out infinite, fadeIn 1s ease-out 4.2s forwards;
+            opacity: 0;
+        }
+
+        @keyframes notificationPulse {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(255, 107, 157, 0.4);
+            }
+        }
+
+        .notification::before {
+            content: '✉️';
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: notificationIcon 1.5s ease-in-out infinite;
+        }
+
+        @keyframes notificationIcon {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        /* Decorative hearts */
+        .decoration-heart {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.2;
+            animation: decorationFloat 4s ease-in-out infinite;
+        }
+
+        .decoration-heart:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .decoration-heart:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        .decoration-heart:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .decoration-heart:nth-child(4) {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes decorationFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* WhatsApp Section */
+        .whatsapp-section {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            animation: fadeIn 1s ease-out 4.5s forwards;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 200px;
+        }
+
+        .whatsapp-heart {
+            display: flex;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff6b9d, #ff9ec8);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 8px 25px rgba(255, 107, 157, 0.5),
+                0 0 0 0 rgba(255, 107, 157, 0.7);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: heartPulse 2s ease-in-out infinite;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-heart::before {
+            content: '💕';
+            position: absolute;
+            font-size: 32px;
+            animation: heartBeatIcon 1.5s ease-in-out infinite;
+        }
+
+        .whatsapp-heart:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 
+                0 10px 30px rgba(255, 107, 157, 0.7),
+                0 0 0 10px rgba(255, 107, 157, 0.2);
+        }
+
+        .whatsapp-heart:hover::before {
+            animation: heartBeatIcon 0.5s ease-in-out infinite;
+        }
+
+        .whatsapp-icon {
+            width: 36px;
+            height: 36px;
+            color: white;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes heartPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 8px 25px rgba(255, 107, 157, 0.5),
+                    0 0 0 0 rgba(255, 107, 157, 0.7);
+            }
+            50% {
+                box-shadow: 
+                    0 8px 25px rgba(255, 107, 157, 0.5),
+                    0 0 0 15px rgba(255, 107, 157, 0);
+            }
+        }
+
+        @keyframes heartBeatIcon {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 0.3;
+            }
+            50% { 
+                transform: scale(1.2); 
+                opacity: 0.5;
+            }
+        }
+
+        .whatsapp-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1rem;
+            color: #ff1f7a;
+            text-shadow: 0 2px 4px rgba(255, 107, 157, 0.3);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+
+            .whatsapp-section {
+                bottom: 20px;
+                left: 20px;
+                max-width: 160px;
+            }
+
+            .whatsapp-heart {
+                width: 60px;
+                height: 60px;
+            }
+
+            .whatsapp-heart::before {
+                font-size: 26px;
+            }
+
+            .whatsapp-icon {
+                width: 30px;
+                height: 30px;
+            }
+
+            .whatsapp-text {
+                font-size: 0.9rem;
+            }
+
+            .heading {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+
+            .message {
+                font-size: 1.1rem;
+                line-height: 1.8;
+            }
+
+            .signature {
+                font-size: 2rem;
+            }
+
+            .notification {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .decoration-heart {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .heading {
+                font-size: 1.8rem;
+            }
+
+            .message {
+                font-size: 1rem;
+            }
+
+            .signature {
+                font-size: 1.7rem;
+            }
+
+            .whatsapp-section {
+                bottom: 15px;
+                left: 15px;
+                max-width: 140px;
+            }
+
+            .whatsapp-heart {
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-heart::before {
+                font-size: 22px;
+            }
+
+            .whatsapp-text {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Decorative Hearts -->
+    <div class="decoration-heart">💕</div>
+    <div class="decoration-heart">💖</div>
+    <div class="decoration-heart">💗</div>
+    <div class="decoration-heart">💝</div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1 class="heading">Thank You for Accepting My Love 💞</h1>
+        
+        <div class="message">
+            <p>You've turned my world into a place filled with warmth and light.</p>
+            <p>Knowing that you accepted my heart means more than words can ever say.</p>
+            <p>I don't promise the stars or the moon — but I promise honesty, respect, and care that never fades.</p>
+            <p>You are free to choose your own path; love should never be forced.</p>
+            <p>What matters most is peace, respect, and understanding between two hearts.</p>
+            <p>I may not make grand promises like others do, but one truth remains —</p>
+            <p><strong>I'll always try to keep you happy, no matter what.</strong></p>
+        </div>
+
+        <div class="signature">— Yours forever, Huzaifa 💖</div>
+
+        <div class="notification">
+            A notification has been sent to Huzaifa letting him know you accepted his love.
+        </div>
+    </div>
+
+    <!-- WhatsApp Contact Button -->
+    <div class="whatsapp-section">
+        <a href="https://wa.me/923259238436" target="_blank" class="whatsapp-heart" title="Message me on WhatsApp 💕">
+            <svg viewBox="0 0 32 32" class="whatsapp-icon">
+                <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058 0-.144-.03-.215-.1-.172-2.434-1.39-2.678-1.39zm-2.908 7.593c-1.747 0-3.48-.53-4.942-1.49L7.793 24.41l1.132-3.337a8.955 8.955 0 0 1-1.72-5.272c0-4.955 4.04-8.995 8.997-8.995S25.2 10.845 25.2 15.8c0 4.958-4.04 8.998-8.998 8.998zm0-19.798c-5.96 0-10.8 4.842-10.8 10.8 0 1.964.53 3.898 1.546 5.574L5 27.176l5.974-1.92a10.807 10.807 0 0 0 16.03-9.455c0-5.958-4.842-10.8-10.802-10.8z" fill="currentColor"/>
+            </svg>
+        </a>
+        <p class="whatsapp-text">Let's talk on WhatsApp and share this beautiful moment together 💕</p>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            const hearts = ['💕', '💖', '💗', '💝', '💞', '💓', '❤️', '🩷'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            const size = Math.random() * 15 + 15;
+            heart.style.fontSize = size + 'px';
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Start heart animation
+        function startHeartAnimation() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createFloatingHeart(), i * 500);
+            }
+            setInterval(createFloatingHeart, 1500);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            startHeartAnimation();
+            
+            // Console message
+            console.log('%c💖 She accepted your love! 💖', 'color: #ff1f7a; font-size: 24px; font-weight: bold;');
+            console.log('%cCongratulations Huzaifa! ✨', 'color: #ff6b9d; font-size: 16px;');
+        });
+    </script>
+</body>
+</html>
